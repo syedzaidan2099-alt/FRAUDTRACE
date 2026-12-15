@@ -1,0 +1,52 @@
+{
+  "module": "document_fraud",
+  "algorithm": "128px patch forensic features + HistGradientBoosting, page score = max",
+  "description": "pristine vs forged document pages (synthetic receipts, altered total)",
+  "input": "image",
+  "classes": {
+    "0": "pristine",
+    "1": "forged"
+  },
+  "threshold": 0.9936,
+  "uncertain_band": [
+    0.35,
+    0.65
+  ],
+  "test_metrics": {
+    "n": 24,
+    "accuracy": 0.8333333333333334,
+    "precision": 0.7333333333333333,
+    "recall": 1.0,
+    "f1": 0.8461538461538461,
+    "confusion_matrix": [
+      [
+        9,
+        4
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "positives": 11,
+    "roc_auc": 0.986013986013986,
+    "pr_auc": 0.984159779614325
+  },
+  "limitations": [
+    "SYNTHETIC-ONLY MODEL: trained on 160 procedurally generated receipt images whose only forgery is an altered grand-total box at the same place on every page (dataset README: 'smoke test, pipeline integration, baseline classifier only'). Scores say nothing about real-world forgery detection and must not be used to decide whether a real document is genuine.",
+    "Patch classifier sees texture/compression/noise statistics of 128px windows only; it does not read the document or verify names, numbers, seals, QR codes or issuers. The page score is a monotone score, not a calibrated probability.",
+    "Tiny test split (24 pages) from the same generator as training: metrics are optimistic and have very wide error bars.",
+    "PDF input is not supported (convert pages to PNG/JPG first)."
+  ],
+  "synthetic_only": true,
+  "patch_based": true,
+  "dataset": "FRAUDTRACE_Document_Forgery_Synthetic (160 pages)",
+  "model_file": "document_fraud_model.joblib",
+  "trained_at_utc": "2026-12-13T15:17:53+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}

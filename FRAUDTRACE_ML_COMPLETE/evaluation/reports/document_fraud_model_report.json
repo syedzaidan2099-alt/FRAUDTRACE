@@ -1,0 +1,121 @@
+{
+  "module": "document_fraud",
+  "data_dir": "/home/claude/w8/proj/FRAUDTRACE_ML_COMPLETE/datasets/FRAUDTRACE_DATASETS/07_fake_documents",
+  "hyperparams": 0.1,
+  "n_pages": 160,
+  "class_counts": {
+    "0": 80,
+    "1": 80
+  },
+  "n_patches": 37030,
+  "page_threshold": 0.9936,
+  "train": {
+    "n": 112,
+    "accuracy": 0.8482142857142857,
+    "precision": 0.7857142857142857,
+    "recall": 0.9649122807017544,
+    "f1": 0.8661417322834646,
+    "confusion_matrix": [
+      [
+        40,
+        15
+      ],
+      [
+        2,
+        55
+      ]
+    ],
+    "positives": 57,
+    "roc_auc": 0.9706539074960128,
+    "pr_auc": 0.9715012227705234
+  },
+  "val": {
+    "n": 24,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": [
+      [
+        12,
+        0
+      ],
+      [
+        0,
+        12
+      ]
+    ],
+    "positives": 12,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0
+  },
+  "test": {
+    "n": 24,
+    "accuracy": 0.8333333333333334,
+    "precision": 0.7333333333333333,
+    "recall": 1.0,
+    "f1": 0.8461538461538461,
+    "confusion_matrix": [
+      [
+        9,
+        4
+      ],
+      [
+        0,
+        11
+      ]
+    ],
+    "positives": 11,
+    "roc_auc": 0.986013986013986,
+    "pr_auc": 0.984159779614325
+  },
+  "test_patch_level": {
+    "n": 5534,
+    "accuracy": 0.9909649439826527,
+    "precision": 0.6062992125984252,
+    "recall": 1.0,
+    "f1": 0.7549019607843137,
+    "confusion_matrix": [
+      [
+        5407,
+        50
+      ],
+      [
+        0,
+        77
+      ]
+    ],
+    "positives": 77,
+    "roc_auc": 0.9969656511712587,
+    "pr_auc": 0.7563974789588012
+  },
+  "overfitting_gap_f1_train_minus_test": 0.019987886129618437,
+  "diagnostics": {
+    "baseline_file_size_only": {
+      "n": 24,
+      "accuracy": 0.4583333333333333,
+      "precision": 0.4583333333333333,
+      "recall": 1.0,
+      "f1": 0.6285714285714286,
+      "confusion_matrix": [
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "positives": 11,
+      "roc_auc": 0.41258741258741255,
+      "pr_auc": 0.4491167319724632
+    }
+  },
+  "limitations": [
+    "SYNTHETIC-ONLY MODEL: trained on 160 procedurally generated receipt images whose only forgery is an altered grand-total box at the same place on every page (dataset README: 'smoke test, pipeline integration, baseline classifier only'). Scores say nothing about real-world forgery detection and must not be used to decide whether a real document is genuine.",
+    "Patch classifier sees texture/compression/noise statistics of 128px windows only; it does not read the document or verify names, numbers, seals, QR codes or issuers. The page score is a monotone score, not a calibrated probability.",
+    "Tiny test split (24 pages) from the same generator as training: metrics are optimistic and have very wide error bars.",
+    "PDF input is not supported (convert pages to PNG/JPG first)."
+  ]
+}

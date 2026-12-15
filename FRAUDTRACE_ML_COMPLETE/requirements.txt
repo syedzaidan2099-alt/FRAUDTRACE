@@ -1,0 +1,18 @@
+# FRAUDTRACE_ML - CPU-only; nothing here needs CUDA/PyTorch (works on a Windows laptop with 16 GB RAM).
+# Tested with Python 3.12. The versions below are the ones the shipped models were trained and tested with.
+# scikit-learn is pinned to the minor version because saved .joblib models are NOT guaranteed to load across minors.
+scikit-learn>=1.9,<1.10
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+joblib>=1.4
+Pillow>=10.0
+soundfile>=0.12        # audio decoding (wav/flac/ogg); wheels bundle libsndfile on Windows
+matplotlib>=3.8        # confusion-matrix PNGs (training only)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9  # file uploads
+pydantic>=2.6
+pypdfium2>=4.30        # server.py: rasterise page 1 of uploaded PDFs for the document-fraud module
+httpx>=0.27            # tests (FastAPI TestClient)
+pytest>=8.0            # tests

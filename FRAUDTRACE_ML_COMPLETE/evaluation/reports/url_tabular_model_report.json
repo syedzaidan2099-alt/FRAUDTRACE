@@ -1,0 +1,155 @@
+{
+  "module": "phishing_url_tabular",
+  "dataset": "Vrbancic small (111 features)",
+  "hyperparams": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 63,
+    "n_iter": 565
+  },
+  "split": "random stratified (no domain/URL column available for grouping)",
+  "train": {
+    "n": 40183,
+    "accuracy": 0.990294403105791,
+    "precision": 0.9921104536489151,
+    "recall": 0.9896008993816751,
+    "f1": 0.9908540875193471,
+    "confusion_matrix": [
+      [
+        18667,
+        168
+      ],
+      [
+        222,
+        21126
+      ]
+    ],
+    "positives": 21348,
+    "roc_auc": 0.9992009516884272,
+    "pr_auc": 0.9993234981310369
+  },
+  "val": {
+    "n": 8611,
+    "accuracy": 0.9584252700034839,
+    "precision": 0.9622889717167288,
+    "recall": 0.959344262295082,
+    "f1": 0.9608143607705779,
+    "confusion_matrix": [
+      [
+        3864,
+        172
+      ],
+      [
+        186,
+        4389
+      ]
+    ],
+    "positives": 4575,
+    "roc_auc": 0.991734309249541,
+    "pr_auc": 0.9929181956239124
+  },
+  "test": {
+    "n": 8611,
+    "accuracy": 0.9583091394727674,
+    "precision": 0.95905031583533,
+    "recall": 0.9626147791867075,
+    "f1": 0.9608292416803055,
+    "confusion_matrix": [
+      [
+        3849,
+        188
+      ],
+      [
+        171,
+        4403
+      ]
+    ],
+    "positives": 4574,
+    "roc_auc": 0.9923888877034783,
+    "pr_auc": 0.9933615138916101
+  },
+  "overfitting_gap_f1_train_minus_test": 0.030024845839041636,
+  "top_features_permutation": [
+    [
+      "time_domain_activation",
+      0.0722
+    ],
+    [
+      "directory_length",
+      0.0448
+    ],
+    [
+      "qty_dot_domain",
+      0.0219
+    ],
+    [
+      "length_url",
+      0.0211
+    ],
+    [
+      "qty_slash_url",
+      0.0198
+    ],
+    [
+      "asn_ip",
+      0.0157
+    ],
+    [
+      "ttl_hostname",
+      0.0105
+    ],
+    [
+      "time_response",
+      0.0077
+    ],
+    [
+      "time_domain_expiration",
+      0.0059
+    ],
+    [
+      "qty_nameservers",
+      0.0052
+    ],
+    [
+      "qty_redirects",
+      0.0049
+    ],
+    [
+      "domain_length",
+      0.0044
+    ],
+    [
+      "qty_dot_params",
+      0.0041
+    ],
+    [
+      "qty_hyphen_directory",
+      0.004
+    ],
+    [
+      "qty_dot_url",
+      0.0032
+    ]
+  ],
+  "network_dependent_feature_examples": [
+    "domain_in_ip",
+    "time_response",
+    "domain_spf",
+    "asn_ip",
+    "time_domain_activation",
+    "time_domain_expiration",
+    "qty_ip_resolved",
+    "qty_nameservers",
+    "qty_mx_servers",
+    "ttl_hostname",
+    "tls_ssl_certificate",
+    "qty_redirects",
+    "url_google_index",
+    "domain_google_index"
+  ],
+  "limitations": [
+    "Input must be the dataset's 111 pre-computed features; raw URLs cannot be scored.",
+    "Several features need live DNS/WHOIS/TLS/Google-index lookups at inference time.",
+    "No URL/domain column, so a domain-disjoint split was impossible; near-duplicate pages from the same site may sit on both sides of the split and inflate test scores.",
+    "-1 is used by the dataset as 'unavailable' for some features; inputs must follow that convention."
+  ]
+}

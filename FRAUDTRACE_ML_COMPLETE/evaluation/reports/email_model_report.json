@@ -1,0 +1,193 @@
+{
+  "module": "phishing_email",
+  "chosen_C": 32,
+  "threshold": 0.5,
+  "dataset": "Nazario (phishing) + SpamAssassin ham (legitimate)",
+  "split": "template-disjoint (normalised subject+body prefix groups)",
+  "train": {
+    "n": 4000,
+    "accuracy": 0.9995,
+    "precision": 1.0,
+    "recall": 0.9981684981684982,
+    "f1": 0.999083409715857,
+    "confusion_matrix": [
+      [
+        2908,
+        0
+      ],
+      [
+        2,
+        1090
+      ]
+    ],
+    "positives": 1092,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0
+  },
+  "val": {
+    "n": 800,
+    "accuracy": 0.99875,
+    "precision": 1.0,
+    "recall": 0.9954128440366973,
+    "f1": 0.9977011494252873,
+    "confusion_matrix": [
+      [
+        582,
+        0
+      ],
+      [
+        1,
+        217
+      ]
+    ],
+    "positives": 218,
+    "roc_auc": 1.0,
+    "pr_auc": 0.9999999999999998
+  },
+  "test": {
+    "n": 800,
+    "accuracy": 0.9925,
+    "precision": 0.9818181818181818,
+    "recall": 0.9908256880733946,
+    "f1": 0.9863013698630136,
+    "confusion_matrix": [
+      [
+        578,
+        4
+      ],
+      [
+        2,
+        216
+      ]
+    ],
+    "positives": 218,
+    "roc_auc": 0.9999054194646742,
+    "pr_auc": 0.9997509202582058
+  },
+  "overfitting_gap_f1_train_minus_test": 0.012782039852843319,
+  "diagnostics": {
+    "spamassassin_spam_flagged_as_phishing_rate": 0.2178041543026706,
+    "spamassassin_spam_n": 1685,
+    "baseline_log_length_only": {
+      "n": 800,
+      "accuracy": 0.7275,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          582,
+          0
+        ],
+        [
+          218,
+          0
+        ]
+      ],
+      "positives": 218,
+      "roc_auc": 0.576361959708692,
+      "pr_auc": 0.3294683182279904
+    },
+    "baseline_has_urltoken_only": {
+      "n": 800,
+      "accuracy": 0.86125,
+      "precision": 0.7336244541484717,
+      "recall": 0.7706422018348624,
+      "f1": 0.7516778523489933,
+      "confusion_matrix": [
+        [
+          521,
+          61
+        ],
+        [
+          50,
+          168
+        ]
+      ],
+      "positives": 218,
+      "roc_auc": 0.8329156026356443,
+      "pr_auc": 0.6278619646648773
+    },
+    "without_artefact_scrubbing_test": {
+      "n": 800,
+      "accuracy": 0.9975,
+      "precision": 0.990909090909091,
+      "recall": 1.0,
+      "f1": 0.9954337899543378,
+      "confusion_matrix": [
+        [
+          580,
+          2
+        ],
+        [
+          0,
+          218
+        ]
+      ],
+      "positives": 218,
+      "roc_auc": 0.9999921182887228,
+      "pr_auc": 0.9999790540823593
+    }
+  },
+  "top_phishing_terms": [
+    "your",
+    "account",
+    "please",
+    "your account",
+    "dear",
+    "jose",
+    "click",
+    "email",
+    "de",
+    "payment",
+    "below",
+    "update",
+    "confirm",
+    "march",
+    "view",
+    "our",
+    "\u8c22\u8c22",
+    "mail",
+    "this email",
+    "notification",
+    "mailbox",
+    "emails",
+    "important",
+    "password",
+    "thank"
+  ],
+  "top_legit_terms": [
+    "the",
+    "url urltoken",
+    "urltoken date",
+    "url",
+    "that",
+    "re",
+    "list",
+    "it",
+    "of",
+    "wrote",
+    "but",
+    "they",
+    "date",
+    "mailing",
+    "date 0t0",
+    "0t0",
+    "mailing list",
+    "urltoken urltoken",
+    "on",
+    "my",
+    "at",
+    "emailtoken urltoken",
+    "is",
+    "and",
+    "emailtoken"
+  ],
+  "limitations": [
+    "SOURCE CONFOUND: all phishing mails come from the Nazario corpus (2016-2022 era, mostly short 'verify your account' lures) and all legitimate mails are SpamAssassin ham (2002 technical mailing-list traffic). The model can separate the two sources without understanding phishing, so the test scores overstate real-world accuracy.",
+    "No modern legitimate transactional mail (receipts, bank notices, newsletters) is in the training data, so such mail may be falsely flagged.",
+    "Text only (subject + body). Headers (SPF/DKIM/DMARC, Received chain, Reply-To mismatch), URL reputation and attachments are not analysed.",
+    "Ordinary spam and phishing are different; the model was never trained on spam.",
+    "Nazario/SpamAssassin compilation licence is unclear - verify before commercial use."
+  ]
+}

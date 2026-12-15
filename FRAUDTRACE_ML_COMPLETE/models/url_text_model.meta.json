@@ -1,0 +1,54 @@
+{
+  "module": "phishing_url",
+  "algorithm": "char 3-5gram TF-IDF + LogisticRegression",
+  "input": "raw URL string",
+  "classes": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "threshold": 0.5,
+  "uncertain_band": [
+    0.35,
+    0.65
+  ],
+  "chosen_C": 32,
+  "train_rows": 14029,
+  "val_rows": 2807,
+  "test_rows": 2807,
+  "test_metrics": {
+    "n": 2807,
+    "accuracy": 0.9120057000356252,
+    "precision": 0.9484536082474226,
+    "recall": 0.8679245283018868,
+    "f1": 0.9064039408866995,
+    "confusion_matrix": [
+      [
+        1364,
+        65
+      ],
+      [
+        182,
+        1196
+      ]
+    ],
+    "positives": 1378,
+    "roc_auc": 0.9736263446075031,
+    "pr_auc": 0.9738396564480299
+  },
+  "data_sha256": "ab12b0d60198890d",
+  "limitations": [
+    "Legitimate URLs were sampled from a domain list (IP2Location) and phishing URLs from PhishTank (May-Jun 2021); the model learns that sampling distribution, not general web traffic.",
+    "Phishing hosted on free/shared platforms is over-represented, so legitimate pages on those platforms (google.com, sharepoint.com, appspot.com ...) are at elevated false-positive risk.",
+    "Lexical only: no page content, WHOIS age, DNS, TLS or reputation lookups.",
+    "Dataset author notes some 'legitimate' URLs may be unlabelled phishing (label noise).",
+    "Licence of the ESDAUNG data is not stated - confirm before commercial use."
+  ],
+  "model_file": "url_text_model.joblib",
+  "trained_at_utc": "2026-12-13T09:45:39+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}

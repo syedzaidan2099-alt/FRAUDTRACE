@@ -1,0 +1,1 @@
+Source: github.com/himanshuarora05/deepfake_detection (dataset/real, dataset/fake; labels per data.csv). Original provenance not stated by repo author.

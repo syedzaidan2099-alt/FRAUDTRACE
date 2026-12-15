@@ -1,0 +1,90 @@
+[
+  {
+    "id": "phish_url_vrbancic",
+    "status": "ok",
+    "files": [
+      "01_phishing_urls/vrbancic_dataset_small.csv"
+    ],
+    "notes": []
+  },
+  {
+    "id": "phish_url_esdaung",
+    "status": "ok",
+    "files": [
+      "01_phishing_urls/esdaung_phishdataset_balanced_20000.csv",
+      "01_phishing_urls/esdaung_phishdataset_balanced_20000.xlsx"
+    ],
+    "notes": []
+  },
+  {
+    "id": "sms_spam_uci",
+    "status": "ok",
+    "files": [
+      "02_scam_sms/sms_spam_collection.tsv"
+    ],
+    "notes": []
+  },
+  {
+    "id": "email_nazario",
+    "status": "ok",
+    "files": [
+      "03_phishing_emails/Nazario.csv"
+    ],
+    "notes": []
+  },
+  {
+    "id": "email_spamassassin",
+    "status": "ok",
+    "files": [
+      "03_phishing_emails/SpamAssasin.csv"
+    ],
+    "notes": []
+  },
+  {
+    "id": "deepfake_img_cifake",
+    "status": "failed",
+    "files": [],
+    "notes": [
+      "UNTESTED at build time",
+      "split 'train': Couldn't reach 'yanbax/CIFAKE_autotrain_compatible' on the Hub (LocalEntryNotFoundError)",
+      "could not open dataset (network blocked? repo moved?)"
+    ]
+  },
+  {
+    "id": "deepfake_img_faces140k",
+    "status": "failed",
+    "files": [],
+    "notes": [
+      "UNTESTED at build time",
+      "split 'train': Couldn't reach 'TheKernel01/140k-Real-and-Fake-Faces' on the Hub (LocalEntryNotFoundError)",
+      "could not open dataset (network blocked? repo moved?)"
+    ]
+  },
+  {
+    "id": "audio_garystafford",
+    "status": "failed",
+    "files": [],
+    "notes": [
+      "UNTESTED at build time",
+      "split 'train': Couldn't reach 'garystafford/deepfake-audio-detection' on the Hub (LocalEntryNotFoundError)",
+      "could not open dataset (network blocked? repo moved?)"
+    ]
+  },
+  {
+    "id": "docs_realtext_v2",
+    "status": "failed",
+    "files": [],
+    "notes": [
+      "UNTESTED at build time",
+      "[Errno -2] Name or service not known"
+    ]
+  },
+  {
+    "id": "img_forgery_coverage",
+    "status": "manual",
+    "files": [],
+    "notes": [
+      "COVERAGE (copy-move forgery: originals + forged images, with masks).\n  Source : https://github.com/wenbihan/coverage  (README links the data)\n  Data   : hosted on OneDrive / Baidu by the authors - download manually from the link in that README.\n  Licence: non-commercial research use only; cite Wen et al., ICIP 2016.\n  Put the unpacked files in 04_image_forgery/coverage/"
+    ]
+  }
+]

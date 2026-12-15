@@ -1,0 +1,190 @@
+{
+  "module": "phishing_url_text",
+  "dataset": "ESDAUNG PhishDataset balanced 20k",
+  "chosen_C": 32,
+  "split": "registered-domain-disjoint (StratifiedGroupKFold)",
+  "train": {
+    "n": 14029,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion_matrix": [
+      [
+        7142,
+        0
+      ],
+      [
+        0,
+        6887
+      ]
+    ],
+    "positives": 6887,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0
+  },
+  "val": {
+    "n": 2807,
+    "accuracy": 0.9077306733167082,
+    "precision": 0.9508460918614021,
+    "recall": 0.8563134978229318,
+    "f1": 0.9011072928598702,
+    "confusion_matrix": [
+      [
+        1368,
+        61
+      ],
+      [
+        198,
+        1180
+      ]
+    ],
+    "positives": 1378,
+    "roc_auc": 0.9744972734594717,
+    "pr_auc": 0.9759182296039811
+  },
+  "test": {
+    "n": 2807,
+    "accuracy": 0.9120057000356252,
+    "precision": 0.9484536082474226,
+    "recall": 0.8679245283018868,
+    "f1": 0.9064039408866995,
+    "confusion_matrix": [
+      [
+        1364,
+        65
+      ],
+      [
+        182,
+        1196
+      ]
+    ],
+    "positives": 1378,
+    "roc_auc": 0.9736263446075031,
+    "pr_auc": 0.9738396564480299
+  },
+  "overfitting_gap_f1_train_minus_test": 0.09359605911330049,
+  "diagnostics": {
+    "random_split_test": {
+      "n": 2947,
+      "accuracy": 0.9382422802850356,
+      "precision": 0.9580014482259233,
+      "recall": 0.9143054595715273,
+      "f1": 0.9356435643564357,
+      "confusion_matrix": [
+        [
+          1442,
+          58
+        ],
+        [
+          124,
+          1323
+        ]
+      ],
+      "positives": 1447,
+      "roc_auc": 0.9816378714581894,
+      "pr_auc": 0.9828965009030791
+    },
+    "baseline_length_only": {
+      "n": 2807,
+      "accuracy": 0.6693979337370859,
+      "precision": 0.7319587628865979,
+      "recall": 0.5152394775036284,
+      "f1": 0.6047700170357752,
+      "confusion_matrix": [
+        [
+          1169,
+          260
+        ],
+        [
+          668,
+          710
+        ]
+      ],
+      "positives": 1378,
+      "roc_auc": 0.7065238918890371,
+      "pr_auc": 0.7415666124600454
+    },
+    "baseline_scheme_and_www_only": {
+      "n": 2807,
+      "accuracy": 0.9291058069112932,
+      "precision": 0.9195729537366548,
+      "recall": 0.9375907111756169,
+      "f1": 0.928494430470715,
+      "confusion_matrix": [
+        [
+          1316,
+          113
+        ],
+        [
+          86,
+          1292
+        ]
+      ],
+      "positives": 1378,
+      "roc_auc": 0.947236692562623,
+      "pr_auc": 0.9287694304631275
+    }
+  },
+  "top_phishing_ngrams": [
+    "php",
+    "app",
+    ".php",
+    "mail",
+    "pay",
+    "id=",
+    "fbg",
+    "/fbg",
+    "in/",
+    "/a/",
+    "ml?",
+    "html?",
+    "tml?",
+    "mai",
+    "k-c",
+    "php?",
+    ".php?",
+    "hp?",
+    ".ph",
+    "login",
+    "ogin",
+    ".jp.",
+    ".in",
+    "gin",
+    "/doc"
+  ],
+  "top_legit_ngrams": [
+    ".de/",
+    ".com/",
+    ".jp/",
+    "com/",
+    "om/",
+    "svg",
+    ".se/",
+    ".svg",
+    ".sv",
+    "de/",
+    "nl/",
+    "jp/",
+    ".nl/",
+    ".at/",
+    ".pd",
+    ".pdf",
+    ".nl",
+    "at/",
+    ".at",
+    ".de",
+    "cz/",
+    ".cz",
+    ".cz/",
+    ".it/",
+    ".fi/"
+  ],
+  "limitations": [
+    "Legitimate URLs were sampled from a domain list (IP2Location) and phishing URLs from PhishTank (May-Jun 2021); the model learns that sampling distribution, not general web traffic.",
+    "Phishing hosted on free/shared platforms is over-represented, so legitimate pages on those platforms (google.com, sharepoint.com, appspot.com ...) are at elevated false-positive risk.",
+    "Lexical only: no page content, WHOIS age, DNS, TLS or reputation lookups.",
+    "Dataset author notes some 'legitimate' URLs may be unlabelled phishing (label noise).",
+    "Licence of the ESDAUNG data is not stated - confirm before commercial use."
+  ]
+}

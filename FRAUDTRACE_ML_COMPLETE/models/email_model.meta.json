@@ -1,0 +1,51 @@
+{
+  "module": "phishing_email",
+  "algorithm": "word 1-2gram TF-IDF + LogisticRegression(balanced)",
+  "input": "e-mail subject + body text",
+  "classes": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "threshold": 0.5,
+  "uncertain_band": [
+    0.35,
+    0.65
+  ],
+  "chosen_C": 32,
+  "test_metrics": {
+    "n": 800,
+    "accuracy": 0.9925,
+    "precision": 0.9818181818181818,
+    "recall": 0.9908256880733946,
+    "f1": 0.9863013698630136,
+    "confusion_matrix": [
+      [
+        578,
+        4
+      ],
+      [
+        2,
+        216
+      ]
+    ],
+    "positives": 218,
+    "roc_auc": 0.9999054194646742,
+    "pr_auc": 0.9997509202582058
+  },
+  "data_sha256": "b8fbc4158fbdfaff",
+  "limitations": [
+    "SOURCE CONFOUND: all phishing mails come from the Nazario corpus (2016-2022 era, mostly short 'verify your account' lures) and all legitimate mails are SpamAssassin ham (2002 technical mailing-list traffic). The model can separate the two sources without understanding phishing, so the test scores overstate real-world accuracy.",
+    "No modern legitimate transactional mail (receipts, bank notices, newsletters) is in the training data, so such mail may be falsely flagged.",
+    "Text only (subject + body). Headers (SPF/DKIM/DMARC, Received chain, Reply-To mismatch), URL reputation and attachments are not analysed.",
+    "Ordinary spam and phishing are different; the model was never trained on spam.",
+    "Nazario/SpamAssassin compilation licence is unclear - verify before commercial use."
+  ],
+  "model_file": "email_model.joblib",
+  "trained_at_utc": "2026-12-13T09:47:02+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}

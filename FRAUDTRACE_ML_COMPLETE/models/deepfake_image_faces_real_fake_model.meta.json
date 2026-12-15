@@ -1,0 +1,51 @@
+{
+  "module": "deepfake_image",
+  "algorithm": "forensic features + HistGradientBoosting",
+  "description": "real vs generated images (faces_real_fake)",
+  "input": "image",
+  "classes": {
+    "0": "genuine",
+    "1": "manipulated/synthetic"
+  },
+  "threshold": 0.5,
+  "uncertain_band": [
+    0.35,
+    0.65
+  ],
+  "test_metrics": {
+    "n": 185,
+    "accuracy": 0.8864864864864865,
+    "precision": 0.8434782608695652,
+    "recall": 0.97,
+    "f1": 0.9023255813953488,
+    "confusion_matrix": [
+      [
+        67,
+        18
+      ],
+      [
+        3,
+        97
+      ]
+    ],
+    "positives": 100,
+    "roc_auc": 0.9529411764705882,
+    "pr_auc": 0.956004438961487
+  },
+  "limitations": [
+    "Detects statistical traces learned from ONE generator family (see model name); new generators, face-swap video frames, heavy compression or resizing will often defeat it.",
+    "Trained on a small (1,289-image) real/fake FACE set taken from a public GitHub repository whose author does not state the original source, generator or manipulation type; 'fake' may mean edited/photoshopped faces rather than GAN output.",
+    "Small test split (~185 images): metrics have wide error bars; identities may overlap across splits (no identity IDs).",
+    "CIFAKE-style 32x32 non-face imagery is NOT covered by this model.",
+    "Lightweight forensic features, not a deep CNN: expect clearly lower accuracy than published CNN results."
+  ],
+  "subset": "faces_real_fake",
+  "model_file": "deepfake_image_faces_real_fake_model.joblib",
+  "trained_at_utc": "2026-12-13T10:26:17+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "module": "deepfake_image",
+  "data_dir": "/home/claude/w3/FRAUDTRACE_ML/datasets/FRAUDTRACE_DATASETS/05_deepfake_images/faces_real_fake",
+  "hyperparams": [
+    0.1,
+    15
+  ],
+  "n_files": 1289,
+  "class_counts": {
+    "0": 589,
+    "1": 700
+  },
+  "train": {
+    "n": 920,
+    "accuracy": 0.9815217391304348,
+    "precision": 0.9707602339181286,
+    "recall": 0.996,
+    "f1": 0.983218163869694,
+    "confusion_matrix": [
+      [
+        405,
+        15
+      ],
+      [
+        2,
+        498
+      ]
+    ],
+    "positives": 500,
+    "roc_auc": 0.9957,
+    "pr_auc": 0.9953846038226591
+  },
+  "val": {
+    "n": 184,
+    "accuracy": 0.8858695652173914,
+    "precision": 0.8434782608695652,
+    "recall": 0.97,
+    "f1": 0.9023255813953488,
+    "confusion_matrix": [
+      [
+        66,
+        18
+      ],
+      [
+        3,
+        97
+      ]
+    ],
+    "positives": 100,
+    "roc_auc": 0.961547619047619,
+    "pr_auc": 0.9678728671166359
+  },
+  "test": {
+    "n": 185,
+    "accuracy": 0.8864864864864865,
+    "precision": 0.8434782608695652,
+    "recall": 0.97,
+    "f1": 0.9023255813953488,
+    "confusion_matrix": [
+      [
+        67,
+        18
+      ],
+      [
+        3,
+        97
+      ]
+    ],
+    "positives": 100,
+    "roc_auc": 0.9529411764705882,
+    "pr_auc": 0.956004438961487
+  },
+  "overfitting_gap_f1_train_minus_test": 0.08089258247434516,
+  "diagnostics": {
+    "baseline_file_format_and_size_only": {
+      "n": 185,
+      "accuracy": 0.654054054054054,
+      "precision": 0.640625,
+      "recall": 0.82,
+      "f1": 0.7192982456140351,
+      "confusion_matrix": [
+        [
+          39,
+          46
+        ],
+        [
+          18,
+          82
+        ]
+      ],
+      "positives": 100,
+      "roc_auc": 0.6327058823529412,
+      "pr_auc": 0.603646375705184
+    }
+  },
+  "limitations": [
+    "Detects statistical traces learned from ONE generator family (see model name); new generators, face-swap video frames, heavy compression or resizing will often defeat it.",
+    "Trained on a small (1,289-image) real/fake FACE set taken from a public GitHub repository whose author does not state the original source, generator or manipulation type; 'fake' may mean edited/photoshopped faces rather than GAN output.",
+    "Small test split (~185 images): metrics have wide error bars; identities may overlap across splits (no identity IDs).",
+    "CIFAKE-style 32x32 non-face imagery is NOT covered by this model.",
+    "Lightweight forensic features, not a deep CNN: expect clearly lower accuracy than published CNN results."
+  ]
+}
